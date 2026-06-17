@@ -1,0 +1,194 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  background: $color-bg-page;
+  padding-bottom: 120rpx;
+}
+
+.header {
+  padding: $spacing-lg $page-padding;
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-dark 100%);
+  color: $color-text-on-primary;
+
+  .title {
+    font-size: $font-size-xxl;
+    font-weight: 600;
+    margin-bottom: $spacing-xs;
+  }
+
+  .subtitle {
+    font-size: $font-size-sm;
+    opacity: 0.85;
+  }
+}
+
+.categoryBar {
+  @include scroll-x-container;
+  padding: $spacing-md $page-padding;
+  background: $color-bg-page;
+}
+
+.categoryItem {
+  @include scroll-x-item(auto);
+  padding: $spacing-sm $spacing-lg;
+  margin-right: $spacing-md;
+  border-radius: $radius-round;
+  background: $color-bg-card;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  white-space: nowrap;
+  transition: all $transition-base;
+
+  &.active {
+    background: $color-primary;
+    color: $color-text-on-primary;
+    font-weight: 500;
+  }
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $spacing-md $page-padding;
+
+  .title {
+    font-size: $font-size-lg;
+    font-weight: 600;
+    color: $color-text-primary;
+  }
+
+  .more {
+    font-size: $font-size-sm;
+    color: $color-text-tertiary;
+  }
+}
+
+.zodiacSection {
+  margin-bottom: $spacing-lg;
+}
+
+.zodiacList {
+  @include scroll-x-container;
+  padding: 0 $page-padding;
+}
+
+.zodiacItem {
+  @include scroll-x-item(180rpx);
+  flex-direction: column;
+  align-items: center;
+  margin-right: $spacing-md;
+  background: $color-bg-card;
+  border-radius: $radius-md;
+  padding: $spacing-md;
+  box-shadow: $shadow-card;
+
+  .image {
+    width: 120rpx;
+    height: 120rpx;
+    border-radius: $radius-round;
+    margin-bottom: $spacing-sm;
+    background: $color-primary-lighter;
+  }
+
+  .name {
+    font-size: $font-size-base;
+    font-weight: 500;
+    color: $color-text-primary;
+  }
+
+  .price {
+    font-size: $font-size-sm;
+    color: $color-price;
+    margin-top: $spacing-xs;
+  }
+}
+
+.worksGrid {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0 $page-padding;
+  gap: $spacing-md;
+}
+
+.workCard {
+  width: calc(50% - #{$spacing-md} / 2);
+  background: $color-bg-card;
+  border-radius: $radius-md;
+  overflow: hidden;
+  box-shadow: $shadow-card;
+  transition: all $transition-base;
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  .imageWrap {
+    width: 100%;
+    height: 220rpx;
+    position: relative;
+    overflow: hidden;
+
+    .image {
+      width: 100%;
+      height: 100%;
+    }
+
+    .tag {
+      position: absolute;
+      top: $spacing-sm;
+      left: $spacing-sm;
+      padding: 4rpx 12rpx;
+      background: rgba(212, 160, 86, 0.9);
+      color: $color-text-on-primary;
+      font-size: $font-size-xs;
+      border-radius: $radius-sm;
+    }
+  }
+
+  .content {
+    padding: $spacing-md;
+
+    .name {
+      font-size: $font-size-md;
+      font-weight: 500;
+      color: $color-text-primary;
+      margin-bottom: $spacing-xs;
+      @include text-ellipsis;
+    }
+
+    .desc {
+      font-size: $font-size-xs;
+      color: $color-text-tertiary;
+      @include text-ellipsis-multi(2);
+      height: 64rpx;
+    }
+
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: $spacing-sm;
+
+      .price {
+        font-size: $font-size-lg;
+        font-weight: 600;
+        color: $color-price;
+
+        .unit {
+          font-size: $font-size-xs;
+          font-weight: 400;
+        }
+      }
+
+      .difficulty {
+        font-size: $font-size-xs;
+        color: $color-text-tertiary;
+        padding: 4rpx 12rpx;
+        background: $color-bg-secondary;
+        border-radius: $radius-sm;
+      }
+    }
+  }
+}

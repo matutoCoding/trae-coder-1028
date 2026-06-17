@@ -1,0 +1,122 @@
+@use './theme.scss' as *;
+
+// 间距系统 (8px grid)
+$spacing-xs: 8rpx;
+$spacing-sm: 16rpx;
+$spacing-md: 24rpx;
+$spacing-lg: 32rpx;
+$spacing-xl: 48rpx;
+$spacing-xxl: 64rpx;
+
+// 页面内边距
+$page-padding: 32rpx;
+$max-content-width: 686rpx;
+
+// 圆角系统
+$radius-sm: 8rpx;
+$radius-md: 16rpx;
+$radius-lg: 24rpx;
+$radius-button: 48rpx;
+$radius-round: 999rpx;
+
+// 阴影系统
+$shadow-card: 0 2rpx 12rpx rgba(62, 39, 35, 0.08);
+$shadow-float: 0 4rpx 16rpx rgba(62, 39, 35, 0.1);
+$shadow-card-hover: 0 4rpx 20rpx rgba(62, 39, 35, 0.12);
+$shadow-popup: 0 8rpx 32rpx rgba(62, 39, 35, 0.15);
+
+// 字体大小
+$font-size-xs: 22rpx;
+$font-size-sm: 24rpx;
+$font-size-base: 28rpx;
+$font-size-md: 30rpx;
+$font-size-lg: 32rpx;
+$font-size-xl: 36rpx;
+$font-size-xxl: 40rpx;
+
+// 按钮高度
+$button-height-sm: 64rpx;
+$button-height-md: 80rpx;
+$button-height-lg: 96rpx;
+
+// 过渡动画
+$transition-base: 0.2s ease;
+$transition-fast: 0.15s ease;
+$transition-slow: 0.3s ease;
+
+// === Mixins ===
+
+// 文本截断 - 单行
+@mixin text-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// 文本截断 - 多行
+@mixin text-ellipsis-multi($lines: 2) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: $lines;
+  overflow: hidden;
+}
+
+// 按钮重置
+@mixin button-reset {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  outline: none;
+  &::after {
+    border: none;
+  }
+  &:active {
+    opacity: 0.9;
+    transform: scale(0.98);
+  }
+}
+
+// 横向滚动容器
+@mixin scroll-x-container {
+  white-space: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+// 横向滚动子项
+@mixin scroll-x-item($width) {
+  display: inline-flex;
+  width: $width;
+  flex-shrink: 0;
+  white-space: normal;
+}
+
+// flex 居中
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// flex 两端对齐
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+// 卡片基础样式
+@mixin card-base {
+  background: $color-bg-card;
+  border-radius: $radius-md;
+  box-shadow: $shadow-card;
+}
+
+// 安全底部
+@mixin safe-bottom {
+  padding-bottom: calc(env(safe-area-inset-bottom) + #{$spacing-lg});
+}
